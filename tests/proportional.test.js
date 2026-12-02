@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {INITIAL,balance,finishGame,proportionalReward} from '../src/services/economy.js';
+import {validate} from '../src/services/storage.js';
+import {getLevel} from '../src/games/catalog.js';
+import {completeChapter} from '../src/services/adventure.js';
+const fresh=()=>structuredClone(INITIAL);
+test('generic proportional formula works for future game and floors fractional coins',()=>{assert.equal(proportionalReward({reward:75,maxScore:200},101),37);assert.throws(()=>proportionalReward({reward:75,maxScore:200},201));assert.throws(()=>proportionalReward({reward:75,maxScore:0},0));});
+test('rhythm pays below threshold without win or record bonus',()=>{const s=finishGame(fresh(),{game:'rhythm',level:'hard',id:'low',score:2500});assert.equal(balance(s),20);assert.equal(s.played['rhythm:hard'],undefined);assert.deepEqual(validate(s),s);});
+test('zero result settles once and survives storage',()=>{const r={game:'rhythm',level:'easy',id:'zero',score:0};const s=finishGame(fresh(),r);assert.equal(balance(s),0);assert.equal(finishGame(s,r),s);assert.deepEqual(validate(s),s);});
+test('sudoku full score and partial score use same formula',()=>{const l=getLevel('sudoku','hard');assert.equal(proportionalReward(l,1150),75);assert.equal(proportionalReward(l,2300),150);});
+test('old prologue remains valid and two new chapters unlock in sequence',()=>{let s=fresh();s=completeChapter(s,'signal',0);s=completeChapter(s,'archive',1);s=completeChapter(s,'vault',2);assert.deepEqual(validate(s),s);assert.throws(()=>completeChapter(s,'protocol-zero',0));s=completeChapter(s,'interference',1);s=completeChapter(s,'protocol-zero',0);assert.equal(s.adventure.completed.length,5);assert.deepEqual(validate(s),s);});

@@ -1,0 +1,16 @@
+import {completeDaily} from '../services/calendar.js';
+import {buyItem,useItem} from '../services/items.js';
+import React,{createContext,useContext,useState,useEffect,useRef} from 'react';
+import {load,save,KEY,validate} from '../services/storage.js';
+import {balance,transact,finishGame,redeem,resolveReward,INITIAL} from '../services/economy.js';
+import {completeChapter,discover,claimAchievement,addIdea,removeIdea} from '../services/adventure.js';
+const Context=createContext(null);
+export function GameProvider({children}){
+ const [initial]=useState(()=>{try{return load(window.localStorage)}catch{return {state:structuredClone(INITIAL),error:'Almacenamiento no disponible.'}}});
+ const [state,setState]=useState(initial.state);const [error,setError]=useState(initial.error);const ref=useRef(initial.state);
+ useEffect(()=>{const listener=e=>{if(e.key===KEY||e.key===null){const result=load(window.localStorage);ref.current=result.state;setState(result.state);setError(result.error)}};window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener)},[]);
+ function update(fn){if(error)return false;try{const latest=load(window.localStorage);if(latest.error)throw new Error(latest.error);let next;try{next=fn(latest.state)}catch(e){return false}save(window.localStorage,next);ref.current=next;setState(next);return true}catch(e){setError(e.message||'No se pudo guardar.');return false}}
+ function importProgress(raw){try{const next=validate(JSON.parse(raw));save(window.localStorage,next);ref.current=next;setState(next);setError('');return true}catch{return false}}
+ return <Context.Provider value={{state,importProgress,completeDaily:(id,choice)=>update(s=>completeDaily(s,id,choice)),buyItem:(item,id)=>update(s=>buyItem(s,item,id)),useItem:request=>update(s=>useItem(s,request)),completeChapter:(id,choice)=>update(s=>completeChapter(s,id,choice)),discover:()=>update(discover),claimAchievement:id=>update(s=>claimAchievement(s,id)),addIdea:idea=>update(s=>addIdea(s,idea)),removeIdea:id=>update(s=>removeIdea(s,id)),balance:balance(state),error,awardWelcome:()=>update(s=>transact(s,{id:'welcome:v1',amount:100,label:'Regalo de bienvenida',kind:'gift'})),completeGame:r=>update(s=>finishGame(s,r)),redeemReward:(reward,id)=>update(s=>redeem(s,reward,id)),resolveReward:(id,status)=>update(s=>resolveReward(s,id,status))}}>{children}</Context.Provider>
+}
+export const useGame=()=>useContext(Context);

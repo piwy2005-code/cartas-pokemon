@@ -20,5 +20,5 @@ export const rewards=[
  ['board','Noche de juegos','♟',130,'En casa','Juegos de mesa y snacks para compartir.'],
  ['craft','Taller creativo','✦',160,'En casa','Una actividad creativa juntos.'],
  ['icecream','Expedición por helado','❄',140,'Salidas','Una salida por helado o antojo.']
- ,['polar-cocoa','Chocolate caliente','☕',75,'Navidad','Chocolate preparado por mí.'],['polar-movie','Película navideña','▣',120,'Navidad','Una película y una tarde juntos.'],['polar-cookies','Galletas de invierno','🍪',150,'Navidad','Preparar galletas juntos.'],['polar-lights','Paseo de luces','✦',250,'Navidad','Una salida para ver luces navideñas.'],['polar-box','Caja de invierno','🎁',500,'Navidad','Una sorpresa a acordar.']
-].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price,category,desc}));
+ ,['polar-cocoa','Chocolate caliente','☕',75,'Navidad','Chocolate preparado por mí.'],['polar-movie','Película navideña','▣',120,'Navidad','Una película y una tarde juntos.'],['polar-cookies','Galletas de invierno','🍪',150,'Navidad','Preparar galletas juntos.'],['polar-lights','Paseo de luces','✦',250,'Navidad','Una salida para ver luces navideñas.'],['polar-box','Caja de invierno','🎁',500,'Navidad','Un pequeño regalo sorpresa de invierno, elegido por Sarah y acordado al canjear. No es el regalo del 24.']
+].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price:price*10,category,desc}));

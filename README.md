@@ -92,6 +92,15 @@ Regla común: floor(reward * score / maxScore), configurada por nivel en src/gam
 - Navidad aún no se activa: esta revisión estabiliza la base antes de la expansión.
 - 38 pruebas de lógica ejecutadas; compilación y prueba visual pendientes.
 
-## v1.1.0 — Operación Estrella Polar
+## v1.1.1 — Operación Estrella Polar
 Actualización acumulativa para extraer en la raíz de cartas-pokemon, sin borrar .git, node_modules ni package-lock.json. Ejecutar npm install para sincronizar la versión del lockfile, npm test, npm run build y npm run dev -- --host 0.0.0.0 --port 5173 --strictPort.
 Completar el prólogo abre 24 capítulos diarios (diciembre 2026, horario de Ciudad de México). Los pendientes no caducan, solo el capítulo del día cuenta para la racha. La decoración permanece hasta el 31 inclusive. La entrega especial del 24 no exige completar capítulos diarios. Los cinco artículos de Navidad solo se venden durante la temporada desbloqueada; los canjes existentes permanecen. El contenido de esta primera edición utiliza diálogos y preguntas de elección, no laberintos ni retos arcade integrados. El epílogo se incorporará en v1.1.1. Los datos de capítulos están en src/data/seasons.js; el cliente no puede impedir que se inspeccione el código o se cambie el reloj. No incluye contenido del regalo físico. La nieve respeta prefers-reduced-motion.
+
+## v1.1.1
+- Epílogo del 25 al 31 de diciembre, manteniendo identificadores anteriores.
+- Recompensas reales ×10; consumibles y ganancias sin cambios. Canjes históricos conservan precio original.
+- Caja de invierno: sorpresa opcional a acordar, distinta del regalo del 24.
+- Paisaje invernal SVG original, calendario separado y decoración responsive. Corregido acertijo ambiguo del día 10.
+
+## v1.1.2
+El epílogo permanece oculto y no se puede completar hasta finalizar los 24 capítulos de Navidad; además respeta sus fechas originales. El regalo del 24 sigue independiente. Adventure y BAG comparten una cuadrícula de coleccionables con iconos individuales. No incluye enero ni cambios de dependencias.

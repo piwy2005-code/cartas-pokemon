@@ -49,3 +49,21 @@ body > .rhythm-active > .assist-status:empty{visibility:hidden}
 .advent-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}.advent-grid button{min-width:0;width:100%;padding:6px 2px;min-height:48px;display:grid;place-items:center;gap:3px}.advent-grid button small{font-size:10px}.advent-grid button[aria-pressed=true]{outline:2px solid #f4c95d}.polar-calendar details{margin-top:12px}.polar-calendar summary{cursor:pointer}.shell:has(.rhythm-active) .snow,.shell:has(.rhythm-focus) .snow{display:none}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
 @media(max-width:360px){.advent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 1.1.1: original winter scenery, high contrast calendar, compact decorations. */
+.shell[data-theme=christmas]{--night:#142638;--panel:#203a46;--edge:#6c939c;--ice:#c3eaf1;--gold:#ffda82; background:linear-gradient(155deg,#142638,#203c42 65%,#152735)}
+.shell[data-theme=christmas] .topbar{background:linear-gradient(110deg,#173c34,#214b43 60%,#473139);border-bottom:4px solid #8fb7a9}
+.shell[data-theme=christmas] .topbar:after{height:12px;bottom:-9px;background:radial-gradient(circle,#ffe4a0 0 3px,#e8be6940 4px 5px,transparent 6px) 0 0/64px 12px,radial-gradient(circle,#ff8b90 0 3px,#ed7e8440 4px 5px,transparent 6px) 32px 0/64px 12px;z-index:1}
+.shell[data-theme=christmas] .sidebar nav a.selected{background:#31554c;border-color:var(--gold)}
+.shell[data-theme=christmas] .sprite-scene{background:#183749 url('../assets/winter.svg') center/cover no-repeat}
+.shell[data-theme=christmas] .sprite-scene:before{display:none}
+.shell[data-theme=christmas] .panel{box-shadow:3px 4px 0 #0e2029}
+.polar-banner{min-height:145px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(0deg,#102334ee,transparent 80%),url('../assets/winter.svg') center/cover;border:2px solid #8eb1c0;margin-bottom:12px}
+.polar-banner h2{color:#fff1c6;margin:0 0 6px;text-shadow:2px 2px #172638}.polar-banner span{font-size:11px;letter-spacing:2px;color:#e4edf0}
+.advent-grid button{background:#2d4d58;border-color:#85a9b2;box-shadow:2px 2px #0e2029}.advent-grid button:disabled{opacity:.65;background:#243644}.advent-grid button[data-done=true]{background:#285b49;color:#d4f7d9}.advent-grid button[data-today=true]{border-color:#ffda82;color:#ffda82}.advent-grid button[data-day='24']{background:#723b46;color:#ffdf9c}.epilogue-title{font-size:12px;color:var(--ice);margin:14px 0 0}.epilogue-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.epilogue-grid button{font-size:11px}
+@media(max-width:480px){.polar-banner{min-height:120px;padding:12px}.epilogue-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shell[data-theme=christmas] .section-heading{margin-bottom:14px}}
+/* Compact shared inventory: icons never replace accessible text. */
+.story-inventory{grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));}
+.story-inventory>div{min-width:0;align-content:start;overflow-wrap:anywhere;}
+.story-inventory>div[data-owned=false]{opacity:.55;}
+.story-inventory span{line-height:1.2;font-size:32px;}

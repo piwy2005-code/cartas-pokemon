@@ -1,3 +1,4 @@
+import {validateGuitar} from './guitarProgress.js';
 import {validateCalendar} from './calendar.js';
 import {validateItems} from './items.js';
 import {chapters} from '../data/story.js';
@@ -15,6 +16,7 @@ export function validate(s){
  for(const list of [adventure.completed,adventure.secrets])if(!Array.isArray(list)||list.some(x=>typeof x!=='string'||!x)||new Set(list).size!==list.length)throw Error('Aventura inválida');
  if(adventure.completed.some((id,i)=>chapters[i]?.id!==id)||adventure.secrets.some(id=>id!=='vault-secret')||(adventure.secrets.length&&(!adventure.completed.includes('vault')||!s.transactions.some(t=>t.id==='secret:vault-secret'&&t.amount===100))))throw Error('Progreso narrativo inválido');
  if(!Array.isArray(ideas)||new Set(ideas.map(x=>x?.id)).size!==ideas.length||ideas.some(x=>!x||typeof x.id!=='string'||!x.id||typeof x.title!=='string'||!x.title.trim()||x.title.length>100||typeof x.note!=='string'||x.note.length>500||!['Casa','Salida','Comida','Otra'].includes(x.category)))throw Error('Ideas inválidas');
+ validateGuitar(s);
  return {...s,redemptions,adventure:validateCalendar(adventure),ideas,...validateItems(s)};
 }
 export function load(storage){try{const raw=storage.getItem(KEY);return {state:raw?validate(JSON.parse(raw)):structuredClone(INITIAL),error:''};}catch{return {state:structuredClone(INITIAL),error:'No se pudo leer la partida. El guardado está bloqueado para proteger los datos existentes.'};}}

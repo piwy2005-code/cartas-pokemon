@@ -21,4 +21,22 @@ export const rewards=[
  ['craft','Taller creativo','✦',160,'En casa','Una actividad creativa juntos.'],
  ['icecream','Expedición por helado','❄',140,'Salidas','Una salida por helado o antojo.']
  ,['polar-cocoa','Chocolate caliente','☕',75,'Navidad','Chocolate preparado por mí.'],['polar-movie','Película navideña','▣',120,'Navidad','Una película y una tarde juntos.'],['polar-cookies','Galletas de invierno','🍪',150,'Navidad','Preparar galletas juntos.'],['polar-lights','Paseo de luces','✦',250,'Navidad','Una salida para ver luces navideñas.'],['polar-box','Caja de invierno','🎁',500,'Navidad','Un pequeño regalo sorpresa de invierno, elegido por Sarah y acordado al canjear. No es el regalo del 24.']
+,
+["express", "Deseo Express", "✨", 100, "Detalles", "Un favor pequeño que puedes pedir hoy, de común acuerdo."],
+["head-pats", "Rascaditas de cabeza", "💗", 85, "Relax", "Diez minutos de mimos y rascaditas de cabeza antes de dormir."],
+["silly-debate", "Victoria en discusión tonta", "🏆", 100, "Detalles", "Ganas simbólicamente una discusión tonta de hoy."],
+["hug", "Abrazo largo", "🫂", 50, "Relax", "Un abrazo largo cuando quieras, si ambos podemos."],
+["attention", "Atención exclusiva", "💌", 120, "Relax", "Veinte minutos juntos sin celular ni distracciones."],
+["videos", "Tarde de videos", "📺", 130, "En casa", "Tú eliges los videos que veremos juntos."],
+["weekly-favor", "Comodín semanal", "🎟️", 150, "Detalles", "Un favor pequeño que puedes cobrar cualquier día de esta semana."],
+["absurd-chat", "Conversación absurda", "💬", 100, "En casa", "Tú eliges el tema de una conversación absurda de una hora."],
+["extra-cuddles", "Mimos extra", "💞", 100, "Relax", "Quince minutos extra de mimos antes de dormir."],
+["free-time", "Rato libre a tu elección", "⏳", 150, "En casa", "Tú eliges cómo pasar nuestro próximo rato libre juntos."],
+["home-date", "Cita en casa", "🏠", 180, "En casa", "Tú eliges la actividad de nuestra próxima cita en casa."],
+["study-help", "Comodín de estudio", "📚", 150, "Detalles", "Te ayudo a estudiar o a entender una tarea, sin hacerla por ti."],
+["kiss-bonus", "Beso bonus", "💋", 90, "Relax", "Un beso extra cuando quieras, si el momento se presta."],
+["coffee-date", "Salida por cafecito", "☕", 180, "Salidas", "Una salida breve por café o antojo caliente."],
+["playlist", "Playlist del día", "🎵", 90, "En casa", "Tú armas la playlist y yo la sigo sin objeciones en nuestra próxima tarde."],
+["doodle", "Dibujo para ti", "🎨", 140, "Detalles", "Te hago un dibujo o detallito digital sencillo, personalizado para ti."],
+["couch-pick", "Dueño del sillón", "🛋️", 70, "En casa", "Tú eliges el lugar favorito del sillón o cama durante nuestra próxima peli."],
 ].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price:price*10,category,desc}));

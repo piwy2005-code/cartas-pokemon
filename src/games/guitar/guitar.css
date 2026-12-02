@@ -1,0 +1,28 @@
+.guitar-game{max-width:760px;margin:auto;display:grid;gap:12px;padding:12px;color:inherit}
+.guitar-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.guitar-head button{width:auto}.guitar-head h2{margin:0;flex:1;font-size:18px;color:#c5a6f3}.guitar-head-tag{padding:6px 10px;border:1px solid #8ca1d2;background:#252c40;color:#f4c95d}
+.guitar-game progress{width:100%;accent-color:#f4c95d}
+.guitar-game select,.guitar-game input[type=range]{max-width:100%;width:100%}
+.guitar-game button{min-height:44px}
+.guitar-game p{margin:0}
+.guitar-game input[type=checkbox]{width:auto}
+.guitar-hero,.guitar-session-hero,.guitar-live,.guitar-results,.guitar-guess,.guitar-settings{display:grid;gap:10px}
+.guitar-hero,.guitar-session-hero{grid-template-columns:1.4fr .9fr;align-items:center;background:linear-gradient(180deg,#1c2240,#151a30)}
+.guitar-mascot-card{display:grid;justify-items:center;gap:8px;padding:12px;border:2px solid #6f7da1;background:#202848;text-align:center}.guitar-mascot-card.compact{padding:8px}
+.toxtricity-pixel{width:120px;height:120px;filter:drop-shadow(0 0 10px rgba(197,166,243,.28))}
+.guitar-chip-row{display:flex;flex-wrap:wrap;gap:8px}.guitar-chip{padding:6px 10px;border:1px solid #516286;background:#232c48;color:#dce7ff;font-size:11px}
+.guitar-big-actions,.guitar-choice-grid,.guitar-actions,.guitar-card-actions{display:grid;gap:10px}.guitar-primary-action{background:#f4c95d;color:#171a2b;border-color:#f4c95d;font-weight:700}
+.guitar-song-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.guitar-song-card{display:grid;gap:8px;background:linear-gradient(180deg,#212a48,#1a2038)}
+.guitar-song-card h4{margin:0;color:#f4c95d}.guitar-song-card p{font-size:14px}.guitar-song-card small{color:#97a7c4}
+.guitar-song-top{display:flex;flex-wrap:wrap;gap:6px}.guitar-song-badge{padding:4px 7px;border:1px solid #556a95;background:#141b31;color:#dce7ff;font-size:10px}
+.guitar-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px}
+.guitar-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.guitar-pair>div{background:#252c40;border:2px solid #6c7590;padding:8px}.guitar-pair>div:first-child{border-color:#f4c95d}
+.guitar-chord{color:#e5eaff;text-align:center;min-width:0}.guitar-chord strong{font-size:26px;display:block;color:#f4c95d}.guitar-chord svg{width:100%;max-width:155px;display:block;margin:auto}
+.guitar-strums{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.guitar-strums>div{background:#30394d;color:#fff;text-align:center;padding:7px 0;border:1px solid #556a95}.guitar-strums small,.guitar-strums strong{display:block}.guitar-strums strong{font-size:25px}.guitar-strums .active{background:#f4c95d;color:#171a2b;border-color:#f4c95d}
+.guitar-beats{display:flex;justify-content:center;gap:18px;color:#75839a}.guitar-beats .active{color:#f4c95d}
+.guitar-count{text-align:center;font-size:64px;min-height:180px;display:grid;place-items:center;color:#f4c95d}
+.guitar-choice-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.guitar-live-top{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.guitar-status-badges{display:flex;gap:8px;flex-wrap:wrap}.guitar-status-badges span{padding:6px 10px;border:1px solid #556a95;background:#1c2440}
+.guitar-hints{display:grid;gap:6px}.guitar-hints p{padding:10px;border:1px dashed #6c7590;background:#1b223b}
+@media (max-width:640px){.guitar-hero,.guitar-session-hero,.guitar-pair{grid-template-columns:1fr}.toxtricity-pixel{width:92px;height:92px}.guitar-count{min-height:100px;font-size:48px}}
+@media (orientation:landscape) and (max-height:550px){.guitar-pair .guitar-chord svg{max-width:95px}.guitar-game{gap:8px}.guitar-count{min-height:90px}}

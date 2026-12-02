@@ -104,3 +104,15 @@ Completar el prólogo abre 24 capítulos diarios (diciembre 2026, horario de Ciu
 
 ## v1.1.2
 El epílogo permanece oculto y no se puede completar hasta finalizar los 24 capítulos de Navidad; además respeta sus fechas originales. El regalo del 24 sigue independiente. Adventure y BAG comparten una cuadrícula de coleccionables con iconos individuales. No incluye enero ni cambios de dependencias.
+
+## v1.2.1 Music Collection
+Demo con 5 canciones integradas directamente en Guitar Dex. El reto principal es tocar un fragmento y adivinar la canción al terminar. Incluye modo práctica, modo misterio, metrónomo, velocidad ajustable y Toxtricity como anfitrión. No hay detección automática por micrófono; la demo sirve para validar el concepto del regalo con un guitarrista real.
+
+## v1.2.2 Gift Edition
+- Guitar Dex: la identificación de canciones solo se presenta después de completar un fragmento importado. Repetir no reinicia las pistas ni liquida premios. Los 18 títulos requieren arreglos autorizados; no se suministran transcripciones comerciales.
+- 12 recompensas adicionales inspiradas en el HTML inicial, con precios x10.
+- Sin nuevas dependencias. Mantener la rama guitar-dex hasta aprobar la actualización.
+
+## v1.2.4 — Guitar Dex: desafío único
+
+Cinco fragmentos de prueba (no transcripciones verificadas). Sin listado de títulos ni artistas antes de resolver. Respuesta escrita, 100 puntos menos por error, pistas a 10 PokéCoins, progreso persistente incluido en el respaldo, premio proporcional único por canción sin bono adicional de récord. Los desafíos pendientes se pueden retomar y los resueltos salen del sorteo. No hay evaluación por micrófono.

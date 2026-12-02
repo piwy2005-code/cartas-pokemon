@@ -1,0 +1,378 @@
+{
+  "id": "session-one",
+  "title": "Chispas de acero",
+  "artist": "Toxtricity Arcade (original)",
+  "bpm": 72,
+  "difficulty": "easy",
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": "E A D G B E",
+  "capo": 0,
+  "ticksPerBeat": 480,
+  "end": 15360,
+  "chords": [
+    {
+      "tick": 0,
+      "chord": "G"
+    },
+    {
+      "tick": 1920,
+      "chord": "D"
+    },
+    {
+      "tick": 3840,
+      "chord": "Em"
+    },
+    {
+      "tick": 5760,
+      "chord": "C"
+    },
+    {
+      "tick": 7680,
+      "chord": "G"
+    },
+    {
+      "tick": 9600,
+      "chord": "D"
+    },
+    {
+      "tick": 11520,
+      "chord": "C"
+    },
+    {
+      "tick": 13440,
+      "chord": "G"
+    }
+  ],
+  "strums": [
+    {
+      "tick": 0,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 240,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 480,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 720,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 960,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 1200,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 1440,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 1680,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 1920,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 2160,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 2400,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 2640,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 2880,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 3120,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 3360,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 3600,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 3840,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 4080,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 4320,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 4560,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 4800,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 5040,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 5280,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 5520,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 5760,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 6000,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 6240,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 6480,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 6720,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 6960,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 7200,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 7440,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 7680,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 7920,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 8160,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 8400,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 8640,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 8880,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 9120,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 9360,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 9600,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 9840,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 10080,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 10320,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 10560,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 10800,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 11040,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 11280,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 11520,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 11760,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 12000,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 12240,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 12480,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 12720,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 12960,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 13200,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 13440,
+      "direction": "D",
+      "accent": true
+    },
+    {
+      "tick": 13680,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 13920,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 14160,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 14400,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 14640,
+      "direction": "-",
+      "accent": false
+    },
+    {
+      "tick": 14880,
+      "direction": "D",
+      "accent": false
+    },
+    {
+      "tick": 15120,
+      "direction": "-",
+      "accent": false
+    }
+  ],
+  "sections": [
+    {
+      "name": "Sesión",
+      "start": 0,
+      "end": 15360
+    }
+  ]
+}

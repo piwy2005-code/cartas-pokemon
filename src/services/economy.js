@@ -1,4 +1,5 @@
 import {getGame,getLevel} from '../games/catalog.js';
+import {christmasActive} from '../data/seasons.js';
 import {rewards} from '../data/rewards.js';
 export const RULES=Object.freeze({record:30,secret:100,achievement:150});
 export const INITIAL={version:1,transactions:[],records:{},played:{},redemptions:[],adventure:{completed:[],secrets:[]},ideas:[],itemPurchases:[],itemUses:[]};
@@ -29,7 +30,7 @@ export function finishGame(state,{game,level,id,score,metrics={}}){
  return {...next,records:{...state.records,[stat]:Math.max(previous??0,score)},played:{...state.played,[stat]:(state.played[stat]??0)+1}};
 }
 export function redeem(state,rewardId,id){
- const r=rewards.find(r=>r.id===rewardId);if(!r||typeof id!=='string'||!id)throw Error('Canje inválido');
+ const r=rewards.find(r=>r.id===rewardId);if(!r||(r.category==='Navidad'&&!christmasActive(state,new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())))||typeof id!=='string'||!id)throw Error('Canje inválido');
  const key=`redeem:${id}`;if(state.transactions.some(t=>t.id===key))return state;
  const date=new Date().toISOString();const next=transact(state,{id:key,amount:-r.price,label:`Canje: ${r.name}`,kind:'redeem',date});
  return {...next,redemptions:[...(state.redemptions??[]),{id,rewardId,name:r.name,price:r.price,date,status:'pending'}]};

@@ -39,3 +39,13 @@ body > .rhythm-active > .assist-status:empty{visibility:hidden}
 
 /* 1.0.1 compact UI */
 .game-help{margin:6px 0;color:var(--ice);font-size:14px}.game-help summary{cursor:pointer;padding:8px 0}.rhythm-active>.game-help{display:none}.sidebar nav a small{display:none}.sidebar nav a{min-height:48px}.sudoku-play .quick-items{width:min(100%,450px)}.sudoku-play .game-stats{font-size:12px}.quick-items .item-buttons button span{display:block}.quick-items>p:empty{display:none}.sudoku-play .game-tools button{width:auto;flex:1}.sudoku-play .game-tools{display:flex;gap:6px}
+
+/* Christmas: decorative layers never intercept game input. */
+.shell[data-theme=christmas]{background:linear-gradient(145deg,#10253b,#182c35 55%,#17263a);min-height:100vh;position:relative;isolation:isolate}
+.shell[data-theme=christmas] .topbar{border-bottom:3px solid #79c69b;background:#17372f;position:relative}
+.shell[data-theme=christmas] .topbar:after{content:'';position:absolute;bottom:-6px;left:0;right:0;height:8px;background:radial-gradient(circle,#f4c95d 0 3px,transparent 4px) 0 0/48px 8px,radial-gradient(circle,#f08088 0 3px,transparent 4px) 24px 0/48px 8px;pointer-events:none}
+.shell[data-theme=christmas] .panel{border-color:#608b9c}.shell[data-theme=christmas] .sidebar{background:#182d38}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.snow i{position:absolute;top:-25px;color:#e4f7ff;font-style:normal;opacity:.35;font-size:12px;animation:snowfall linear infinite}@keyframes snowfall{to{transform:translate(25px,110vh)}}
+.advent-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}.advent-grid button{min-width:0;width:100%;padding:6px 2px;min-height:48px;display:grid;place-items:center;gap:3px}.advent-grid button small{font-size:10px}.advent-grid button[aria-pressed=true]{outline:2px solid #f4c95d}.polar-calendar details{margin-top:12px}.polar-calendar summary{cursor:pointer}.shell:has(.rhythm-active) .snow,.shell:has(.rhythm-focus) .snow{display:none}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+@media(max-width:360px){.advent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

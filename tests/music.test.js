@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {musicAction,progress,matches,payMusic} from '../src/services/music.js';import {INITIAL} from '../src/services/economy.js';
 test('normaliza respuestas',()=>assert.ok(matches('cancion','Canción - Radio Edit')));
-test('pistas persistentes y sin doble coste',()=>{let s=musicAction(INITIAL,'song:x','hint','year');s=musicAction(s,'song:x','hint','year');assert.equal(progress(s,'song:x').points,950);s=musicAction(s,'song:x','wrong');assert.equal(progress(s,'song:x').points,850)});
+test('pistas persistentes y sin doble coste',()=>{let s=musicAction(INITIAL,'song:x','hint','year');s=musicAction(s,'song:x','hint','year');assert.equal(progress(s,'song:x').points,800);s=musicAction(s,'song:x','wrong');assert.equal(progress(s,'song:x').points,700)});
 test('audio limitado y acierto permanente',()=>{let s=INITIAL;for(let i=0;i<8;i++)s=musicAction(s,'song:x','hint','audio');assert.equal(progress(s,'song:x').seconds,20);s=musicAction(s,'song:x','solve');assert.equal(musicAction(s,'song:x','wrong'),s)});
 test('premio idempotente',()=>{let s=payMusic(INITIAL,'x',1000);assert.equal(payMusic(s,'x',1000),s)});
 

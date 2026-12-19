@@ -97,3 +97,4 @@ summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:360px){.festival-goal{grid-template-columns:28px minmax(0,1fr) auto;gap:6px}.goal-icon{width:28px;height:28px}.festival-goal .goal-action button{font-size:7px;padding:6px 3px}}
 /* Reduced motion retains static snow instead of hiding the season. */
 @media(prefers-reduced-motion:reduce){.snow{display:block}.snow i{animation:none;top:var(--snow-y,20%);opacity:.22}.shell:has(.rhythm-active) .snow,.shell:has(.rhythm-focus) .snow{display:none}}
+.music-profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.music-profiles small{grid-column:1/-1;text-align:center}.music-profiles button[aria-pressed=true]{border-color:#d6b5ff;background:#493b65;color:#fff}.music-dex .soulmate{color:#ffd37a;font-weight:bold}.music-dex a{overflow-wrap:anywhere}.music-dex a small{display:block}.music-dex a:hover{outline:2px solid #d6b5ff}

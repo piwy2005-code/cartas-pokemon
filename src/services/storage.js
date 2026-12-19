@@ -7,6 +7,7 @@ import {INITIAL,balance} from './economy.js';
 export const KEY='trainer-pass:save:v1';
 export function validate(s){
  if(!s||s.version!==1||!Array.isArray(s.transactions)||!s.records||!s.played) throw new Error('Partida incompatible');
+ const diamonds=s.diamondTransactions??[];if(!Array.isArray(diamonds)||new Set(diamonds.map(t=>t?.id)).size!==diamonds.length||diamonds.some(t=>!t||typeof t.id!=="string"||!Number.isSafeInteger(t.amount)||t.amount<0||!Number.isFinite(Date.parse(t.date))))throw Error("Diamantes inválidos");
  const ids=new Set();let total=0;
  for(const t of s.transactions){if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||!Number.isSafeInteger(t.amount)||(t.amount===0&&t.kind!=='game')||typeof t.label!=='string'||typeof t.kind!=='string'||typeof t.date!=='string'||!Number.isFinite(Date.parse(t.date)))throw new Error('Historial inválido');ids.add(t.id);total+=t.amount;if(!Number.isSafeInteger(total)||total<0)throw new Error('Saldo inválido');}
  for(const obj of [s.records,s.played]){if(typeof obj!=='object'||Array.isArray(obj)||Object.keys(obj).some(k=>! /^[a-z][a-z0-9-]*(?::[a-z][a-z0-9-]*)?(?::assisted)?$/.test(k))||Object.values(obj).some(v=>!Number.isSafeInteger(v)||v<0))throw new Error('Estadísticas inválidas');}

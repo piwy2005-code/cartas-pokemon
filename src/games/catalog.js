@@ -3,3 +3,9 @@ export const games=[{id:'sudoku',minPassRatio:0,name:'Porygon Sudoku',genre:'LÓ
 games.push({id:'guitar',name:'Guitar Dex',genre:'GUITARRA',desc:'Toca un fragmento y descubre la canción con tu guitarra.',symbol:'⚡',color:'ice',minPassRatio:0.5,levels:[{id:'easy',name:'Fácil',maxScore:1000,reward:50},{id:'normal',name:'Media',maxScore:1000,reward:100},{id:'hard',name:'Difícil',maxScore:1000,reward:150}],bonuses:[]});
 export const getGame=id=>games.find(g=>g.id===id);
 export const getLevel=(game,level)=>getGame(game)?.levels.find(l=>l.id===level);
+
+games.push({id:"delibird",name:"Delibird Gift Catch",genre:"EVENTO",desc:"Recupera regalos y esquiva el hielo.",symbol:"🎁",color:"ice",levels:[{id:"festival",name:"Navidad",maxScore:1000,reward:80}],bonuses:[]});
+
+getGame("rhythm").levels.push(...[{id:"expert",name:"Experto",bpm:165,beats:60,lanes:5,reward:100},{id:"master",name:"Maestro",bpm:185,beats:80,lanes:6,reward:120},{id:"chaos",name:"Caos",bpm:195,beats:100,lanes:6,reward:150}].map(l=>({...l,maxScore:10000})));
+
+getGame("delibird").levels.push({id:"expert",name:"Experto",maxScore:1000,reward:80},{id:"storm",name:"Tormenta polar",maxScore:1000,reward:80},{id:"infinite",name:"Infinito",maxScore:1000000,reward:80});

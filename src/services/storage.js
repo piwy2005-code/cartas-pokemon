@@ -1,3 +1,4 @@
+import {musicAliases} from '../data/musicAliases.js';
 import {validateGuitar} from './guitarProgress.js';
 import {validateCalendar} from './calendar.js';
 import {validateItems} from './items.js';
@@ -17,7 +18,8 @@ export function validate(s){
  if(adventure.completed.some((id,i)=>chapters[i]?.id!==id)||adventure.secrets.some(id=>id!=='vault-secret')||(adventure.secrets.length&&(!adventure.completed.includes('vault')||!s.transactions.some(t=>t.id==='secret:vault-secret'&&t.amount===100))))throw Error('Progreso narrativo inválido');
  if(!Array.isArray(ideas)||new Set(ideas.map(x=>x?.id)).size!==ideas.length||ideas.some(x=>!x||typeof x.id!=='string'||!x.id||typeof x.title!=='string'||!x.title.trim()||x.title.length>100||typeof x.note!=='string'||x.note.length>500||!['Casa','Salida','Comida','Otra'].includes(x.category)))throw Error('Ideas inválidas');
  validateGuitar(s);
- return {...s,redemptions,adventure:validateCalendar(adventure),ideas,...validateItems(s)};
+ const music={...s.music};for(const [oldId,newId] of Object.entries(musicAliases)){for(const mode of ["song","survival","cover","artist","trivia","timeline"]){const old=music[mode+":"+oldId],key=mode+":"+newId;if(!old)continue;const cur=music[key];music[key]=cur?{points:Math.min(cur.points,old.points),seconds:Math.max(cur.seconds,old.seconds),hints:[...new Set([...cur.hints,...old.hints])],solved:cur.solved||old.solved}:old;delete music[mode+":"+oldId];}}
+ return {...s,...(s.music?{music}:{}),redemptions,adventure:validateCalendar(adventure),ideas,...validateItems(s)};
 }
 export function load(storage){try{const raw=storage.getItem(KEY);return {state:raw?validate(JSON.parse(raw)):structuredClone(INITIAL),error:''};}catch{return {state:structuredClone(INITIAL),error:'No se pudo leer la partida. El guardado está bloqueado para proteger los datos existentes.'};}}
 export function save(storage,state){storage.setItem(KEY,JSON.stringify(validate(state)));}

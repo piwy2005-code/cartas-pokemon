@@ -1,3 +1,4 @@
+import {festivalOpen,offersOpen} from "./festival.js";
 import {getGame,getLevel} from '../games/catalog.js';
 import {christmasActive} from '../data/seasons.js';
 import {rewards} from '../data/rewards.js';
@@ -16,11 +17,12 @@ export function proportionalReward(level,score){
  return Number(BigInt(level.reward)*BigInt(score)/BigInt(level.maxScore));
 }
 export function finishGame(state,{game,level,id,score,metrics={}}){
+ if(game==='delibird'&&!festivalOpen())throw Error("Evento finalizado");
  const g=getGame(game),l=getLevel(game,level);
  if(!g||!l||typeof id!=='string'||!id||!Number.isSafeInteger(score)||score<0)throw Error('Resultado inválido');
  const key=`game:${game}:${id}`,assisted=(state.itemUses??[]).some(u=>u.game===game&&u.session===id),stat=`${game}:${level}${assisted?":assisted":""}`;
  if(state.transactions.some(t=>t.id===key))return state;
- const reward=proportionalReward(l,score),passed=score/l.maxScore>=(g.minPassRatio??0);
+ const reward=game==='delibird'&&level==='infinite'?proportionalReward({...l,maxScore:1000},Math.min(score,1000)):proportionalReward(l,score),passed=score/l.maxScore>=(g.minPassRatio??0);
  let next=transact(state,{id:key,amount:reward,label:`${g.name} · ${l.name}`,kind:'game'});
  if(!passed)return next;
  const previous=state.records[stat];
@@ -30,7 +32,7 @@ export function finishGame(state,{game,level,id,score,metrics={}}){
  return {...next,records:{...state.records,[stat]:Math.max(previous??0,score)},played:{...state.played,[stat]:(state.played[stat]??0)+1}};
 }
 export function redeem(state,rewardId,id){
- const r=rewards.find(r=>r.id===rewardId);if(!r||(r.category==='Navidad'&&!christmasActive(state,new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())))||typeof id!=='string'||!id)throw Error('Canje inválido');
+ const r=rewards.find(r=>r.id===rewardId);if(!r||(r.category==='Navidad'&&(!offersOpen()||!christmasActive(state,'2026-12-25')))||typeof id!=='string'||!id)throw Error('Canje inválido');
  const key=`redeem:${id}`;if(state.transactions.some(t=>t.id===key))return state;
  const date=new Date().toISOString();const next=transact(state,{id:key,amount:-r.price,label:`Canje: ${r.name}`,kind:'redeem',date});
  return {...next,redemptions:[...(state.redemptions??[]),{id,rewardId,name:r.name,price:r.price,date,status:'pending'}]};

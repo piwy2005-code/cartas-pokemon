@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {END,START,festivalOpen,offersOpen,unlockGame,claimFestival} from '../src/services/festival.js';import {INITIAL,transact,balance} from '../src/services/economy.js';import {validate} from '../src/services/storage.js';
+const funded=()=>transact(structuredClone(INITIAL),{id:'test',amount:500,label:'test',kind:'gift'});
+test('festival exact cutoff',()=>{assert.equal(festivalOpen(START-1),false);assert.equal(festivalOpen(START),true);assert.equal(festivalOpen(END-1),true);assert.equal(festivalOpen(END),false);assert.equal(offersOpen(END),false)});
+test('unlock only released games and charge once',()=>{const s=funded();assert.throws(()=>unlockGame(s,'chatot'));const n=unlockGame(s,'chatot',['chatot']);assert.equal(balance(n),350);assert.equal(unlockGame(n,'chatot',['chatot']),n);assert.deepEqual(validate(n).transactions,n.transactions);assert.throws(()=>unlockGame(INITIAL,'chatot',['chatot']));});
+test('festival achievement once and only during event',()=>{const s={...funded(),played:{'delibird:festival':1}};const n=claimFestival(s,'first',START);assert.equal(balance(n),515);assert.equal(claimFestival(n,'first',START),n);assert.throws(()=>claimFestival(s,'first',END));assert.throws(()=>claimFestival(funded(),'first',START));});

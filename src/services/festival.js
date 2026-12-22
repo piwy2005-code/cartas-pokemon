@@ -1,7 +1,8 @@
+import {testDate} from './testFlags.js';
 import {transact} from './economy.js';
 export const END=Date.parse('2026-12-26T06:00:00Z');
 export const START=Date.parse('2026-12-19T06:00:00Z');
-export function festivalNow(){if(import.meta.env?.DEV){const d=new URLSearchParams(location.search).get('festivalDate');if(d&&Number.isFinite(Date.parse(d)))return Date.parse(d);}return Date.now();}
+export function festivalNow(){const simulated=testDate();if(simulated)return +simulated;if(import.meta.env?.DEV){const d=new URLSearchParams(location.search).get('festivalDate');if(d&&Number.isFinite(Date.parse(d)))return Date.parse(d);}return Date.now();}
 export const festivalOpen=(now=festivalNow())=>now>=START&&now<END;
 export const offersOpen=(now=festivalNow())=>now>=Date.parse('2026-12-01T06:00:00Z')&&now<END;
 export const futureGames=[['chatot','Chatot Music Quiz',150],['voltorb','Voltorb Minefield',200],['ditto','Ditto Memory',150],['rotom','Rotom Circuit',250],['snorlax','Snorlax Stack',200],['rayquaza','Rayquaza Sky Run',300],['alakazam','Alakazam Challenge',250]];

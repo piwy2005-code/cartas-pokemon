@@ -1,0 +1,17 @@
+{
+  "base": "1.5.6",
+  "version": "1.5.7",
+  "modified": [
+    "package.json",
+    "package-lock.json",
+    "src/data/content.js",
+    "README.md",
+    "src/components/ExpeditionPuzzles.jsx",
+    "src/services/reactor.js",
+    "src/styles/base.css",
+    "tests/reactor.test.js"
+  ],
+  "added": [],
+  "deleted": [],
+  "tests": "72/72"
+}

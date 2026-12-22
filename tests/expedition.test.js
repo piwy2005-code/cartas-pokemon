@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initialWorld,moveWorld,nextWorld,validateWorld} from '../src/services/expedition.js';
+test('expedition movement and walls',()=>{let w=initialWorld();assert.deepEqual(moveWorld(w,'l',-1,0),w);w=moveWorld(w,'l',1,0);assert.deepEqual(w.l,[2,5]);assert.deepEqual(w.s,[2,5]);assert.equal(nextWorld(w).zone,1);assert.throws(()=>validateWorld({...w,zone:99}));});
+test('single explorer, diagonal motion and expanded map',()=>{let w=initialWorld();assert.equal(moveWorld(w,'s',1,0),w);assert.deepEqual(moveWorld(w,'l',1,1).l,[2,6]);w={...w,l:[15,5]};assert.deepEqual(moveWorld(w,'l',1,0).l,[16,5]);assert.equal(moveWorld({...w,l:[16,5]},'l',1,0).l[0],16);assert.doesNotThrow(()=>validateWorld(w));});

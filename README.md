@@ -116,3 +116,21 @@ Demo con 5 canciones integradas directamente en Guitar Dex. El reto principal es
 ## v1.2.4 — Guitar Dex: desafío único
 
 Cinco fragmentos de prueba (no transcripciones verificadas). Sin listado de títulos ni artistas antes de resolver. Respuesta escrita, 100 puntos menos por error, pistas a 10 PokéCoins, progreso persistente incluido en el respaldo, premio proporcional único por canción sin bono adicional de récord. Los desafíos pendientes se pueden retomar y los resueltos salen del sorteo. No hay evaluación por micrófono.
+
+## v1.5.3 — The Polar Star Finale
+Seis pruebas persistentes del 24 de diciembre. Los capítulos 3, 7, 14, 21 y 23 proporcionan los objetos requeridos; los fragmentos dejan de aparecer en la mochila al completar el final, sin borrar el historial de capítulos. El regalo independiente y el epílogo conservan sus reglas. Catálogos JSON indentados.
+
+Laboratorio local: `http://localhost:5173/?tester=1#adventure` (solo Vite DEV). Usa sessionStorage, saldo ficticio, diez consumibles de cada tipo y capítulos 1–23 completados. Reiniciar elimina únicamente las claves de prueba. No exportar ni importar la partida ficticia como progreso real. Los juegos futuros no están implementados.
+
+### v1.5.3
+Expedición inmersiva: Luis único controlable, joystick, teclado, cámara, mapas ampliados, NPC, mochila contextual y selector de zonas de laboratorio. Arte SVG original provisional. Pantalla completa y orientación dependen del navegador. Los acertijos conservan la progresión anterior; el selector de laboratorio no concede recompensas ni completa pruebas previas.
+
+### v1.5.5
+HUD compacto aislado, cámara adaptable, retratos y sprites Pokémon de PokeAPI (requieren conexión, con alternativa local), pruebas de terminal y brújula.
+
+### v1.5.7
+- Selección de objetos contextual sin repetir conversación; mochila con iconos.
+- Reactor visual con distribución de energía, interferencia constructiva, tres fragmentos y estabilización. Guardado de fase y parámetros en la expedición.
+
+### v1.5.7
+- Conexiones de color, acertijos de energía y fragmentos con orientación radial.

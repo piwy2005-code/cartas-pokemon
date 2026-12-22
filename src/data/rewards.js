@@ -39,4 +39,4 @@ export const rewards=[
 ["playlist", "Playlist del día", "🎵", 90, "En casa", "Tú armas la playlist y yo la sigo sin objeciones en nuestra próxima tarde."],
 ["doodle", "Dibujo para ti", "🎨", 140, "Detalles", "Te hago un dibujo o detallito digital sencillo, personalizado para ti."],
 ["couch-pick", "Dueño del sillón", "🛋️", 70, "En casa", "Tú eliges el lugar favorito del sillón o cama durante nuestra próxima peli."],
-].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price:price*10,category,desc}));
+].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price:price*10,diamonds:["gift","polar-box"].includes(id)?1000:0,category,desc}));

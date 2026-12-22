@@ -31,15 +31,17 @@ export function finishGame(state,{game,level,id,score,metrics={}}){
  if(bonus)next=transact(next,{id:`bonus:${game}:${id}`,amount:bonus.amount,label:bonus.label,kind:'bonus'});
  return {...next,records:{...state.records,[stat]:Math.max(previous??0,score)},played:{...state.played,[stat]:(state.played[stat]??0)+1}};
 }
+export const diamondBalance=s=>(s.diamondTransactions??[]).reduce((a,t)=>a+t.amount,0);
+function diamondMove(s,id,amount,label,date){if(!amount)return s;if(diamondBalance(s)+amount<0)throw Error("Diamantes insuficientes");return {...s,diamondTransactions:[...(s.diamondTransactions??[]),{id,amount,label,date}]};}
 export function redeem(state,rewardId,id){
  const r=rewards.find(r=>r.id===rewardId);if(!r||(r.category==='Navidad'&&(!offersOpen()||!christmasActive(state,'2026-12-25')))||typeof id!=='string'||!id)throw Error('Canje inválido');
  const key=`redeem:${id}`;if(state.transactions.some(t=>t.id===key))return state;
- const date=new Date().toISOString();const next=transact(state,{id:key,amount:-r.price,label:`Canje: ${r.name}`,kind:'redeem',date});
- return {...next,redemptions:[...(state.redemptions??[]),{id,rewardId,name:r.name,price:r.price,date,status:'pending'}]};
+ const date=new Date().toISOString();const next=diamondMove(transact(state,{id:key,amount:-r.price,label:`Canje: ${r.name}`,kind:'redeem',date}),key,-r.diamonds,`Canje: ${r.name}`,date);
+ return {...next,redemptions:[...(state.redemptions??[]),{id,rewardId,name:r.name,price:r.price,diamonds:r.diamonds,date,status:'pending'}]};
 }
 export function resolveReward(state,id,status){
  if(!['used','cancelled'].includes(status))throw Error('Estado inválido');
  const r=state.redemptions.find(r=>r.id===id);if(!r||r.status!=='pending')return state;
- const next=status==='cancelled'?transact(state,{id:`refund:${id}`,amount:r.price,label:`Reembolso: ${r.name}`,kind:'refund'}):state;
+ const next=status==='cancelled'?diamondMove(transact(state,{id:`refund:${id}`,amount:r.price,label:`Reembolso: ${r.name}`,kind:'refund'}),`refund:${id}`,r.diamonds??0,`Reembolso: ${r.name}`,new Date().toISOString()):state;
  return {...next,redemptions:state.redemptions.map(x=>x.id===id?{...x,status,resolvedAt:new Date().toISOString()}:x)};
 }

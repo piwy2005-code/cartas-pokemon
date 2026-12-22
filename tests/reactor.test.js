@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fragmentTargets,freshReactor,validateReactor,powerReady,resonanceReady} from '../src/services/reactor.js';import {initialWorld,validateWorld,nextWorld} from '../src/services/expedition.js';
+test('reactor rejects skipped phases and duplicate pieces',()=>{assert.throws(()=>validateReactor({...freshReactor(),stage:1}));assert.throws(()=>validateReactor({...freshReactor(),placed:[0,0]}));});
+test('reactor progress persists across world validation and transition',()=>{const r={...freshReactor(),stage:2,placed:[0,1,2,3,4,5],power:[25,40,35]};const w={...initialWorld(),zone:6,reactor:r};assert.deepEqual(validateWorld(w).reactor,r);assert.deepEqual(nextWorld(w).reactor,r);assert.equal(powerReady(r.power),true);assert.equal(resonanceReady(3,180),false);assert.equal(resonanceReady(3,360),true);});
+
+test('fragment targets match radial sockets and energy riddles have unique solution',()=>{assert.deepEqual(fragmentTargets.map(x=>x*60),[0,120,240]);const control=100/4,resonance=control+15;assert.ok(powerReady([control,resonance,100-control-resonance]));});

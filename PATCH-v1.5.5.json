@@ -1,0 +1,19 @@
+{
+  "base": "1.5.4",
+  "version": "1.5.5",
+  "modified": [
+    "package.json",
+    "package-lock.json",
+    "README.md",
+    "src/data/content.js",
+    "src/components/PolarFinale.jsx",
+    "src/services/expedition.js",
+    "src/styles/base.css"
+  ],
+  "new": [
+    "src/components/ExpeditionPuzzles.jsx"
+  ],
+  "deleted": [],
+  "tests": "69/69",
+  "build": "not verified: Vite unavailable"
+}

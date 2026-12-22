@@ -1,0 +1,19 @@
+{
+  "base": "1.5.5",
+  "version": "1.5.6",
+  "files": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "tests/reactor.test.js",
+    "src/styles/base.css",
+    "src/components/ExpeditionPuzzles.jsx",
+    "src/components/PolarFinale.jsx",
+    "src/services/reactor.js",
+    "src/services/expedition.js",
+    "src/data/content.js"
+  ],
+  "deleted": [],
+  "tests": "71/71",
+  "build": "not run"
+}

@@ -1,0 +1,14 @@
+{
+  "base": "1.5.3",
+  "version": "1.5.4",
+  "modified": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "src/styles/base.css",
+    "src/components/PolarFinale.jsx",
+    "src/data/content.js"
+  ],
+  "new": [],
+  "deleted": []
+}

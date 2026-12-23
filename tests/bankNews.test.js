@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {newsIndex,news} from '../src/services/bankNews.js';
+test('news follows Mexico midnight and expires before January',()=>{assert.equal(newsIndex(new Date('2026-12-22T05:59:59Z')),-1);assert.equal(newsIndex(new Date('2026-12-22T06:00:00Z')),0);assert.equal(newsIndex(new Date('2027-01-01T05:59:59Z')),9);assert.equal(newsIndex(new Date('2027-01-01T06:00:00Z')),-1);assert.equal(news.length,10)});

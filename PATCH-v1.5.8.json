@@ -1,0 +1,16 @@
+{
+  "base": "1.5.7",
+  "version": "1.5.8",
+  "files": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "src/App.jsx",
+    "tests/progression.test.js",
+    "src/pages/Progress.jsx",
+    "src/context/GameContext.jsx",
+    "src/services/progression.js",
+    "src/services/items.js",
+    "src/data/content.js"
+  ]
+}

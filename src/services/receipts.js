@@ -1,0 +1,1 @@
+export function receiptEntries(state,game,id){if(!id)return [];if(game==='meloetta')return (state.diamondTransactions??[]).filter(t=>t.id===id);const ids=game==='chatot'?[`music-round:${id}`]:['game','record','bonus'].map(k=>`${k}:${game}:${id}`);return state.transactions.filter(t=>ids.includes(t.id));}

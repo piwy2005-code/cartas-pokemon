@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {receiptEntries} from '../src/services/receipts.js';
+test('ticket only includes matching credited entries',()=>{const s={transactions:[{id:'game:sudoku:a',amount:100},{id:'bonus:sudoku:a',amount:20},{id:'record:sudoku:b',amount:30}],diamondTransactions:[{id:'a',amount:10}]};assert.equal(receiptEntries(s,'sudoku','a').reduce((n,t)=>n+t.amount,0),120);assert.equal(receiptEntries(s,'meloetta','a')[0].amount,10);assert.deepEqual(receiptEntries(s,'sudoku',null),[])});

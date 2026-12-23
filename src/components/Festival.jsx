@@ -1,9 +1,10 @@
+import {PokemonArt} from './PixelArt.jsx';
 import React from 'react';
 import {END,festivalNow,festivalOpen,offersOpen,goals,goalProgress} from '../services/festival.js';
 import {useGame} from '../context/GameContext.jsx';
 export function useFestivalClock(){const [now,setNow]=React.useState(festivalNow);React.useEffect(()=>{const t=setInterval(()=>setNow(festivalNow()),1000);return()=>clearInterval(t)},[]);return now;}
 export function Countdown({now}){const n=Math.max(0,Math.ceil((END-now)/1000));return <span className="festival-clock" aria-label="Tiempo restante">{Math.floor(n/86400)}d {String(Math.floor(n/3600)%24).padStart(2,'0')}h {String(Math.floor(n/60)%60).padStart(2,'0')}m {String(n%60).padStart(2,'0')}s</span>}
-export function DelibirdSprite(){return <svg viewBox="0 0 40 40" width="76" role="img" aria-label="Delibird" shapeRendering="crispEdges"><path fill="#542a38" d="M17 1h4v5h5v4h4v7h4v9h-4v7h-6v4h-8v-4H8v-4H2V17h5v-5h6V6h4z"/><path fill="#d94351" d="M17 3h3v6h6v4h3v8h4v4h-5v8H15v-4H9V17h5V9h3z"/><path fill="#fff5e8" d="M16 9h5v3h5v7h-4v5h-8v-4h-3v-7h5zM5 18h5v5h4v7H5v-3H3v-6h2zM17 25h7v5h-7z"/><path fill="#233043" d="M15 15h3v3h-3zM23 15h3v3h-3z"/><path fill="#f2b64e" d="M18 18h5v3h-5zM12 33h7v3h-9v-2zM23 33h7v3h-9v-2z"/><path fill="#f8e8d8" d="M28 21h5v5h-5z"/></svg>}
+export function DelibirdSprite(){return <PokemonArt game="delibird"/>}
 export function FestivalBanner(){const now=useFestivalClock();if(!festivalOpen(now))return null;return <section className="panel festival-banner"><DelibirdSprite/><div><p className="eyebrow">EVENTO LIMITADO</p><h2>Operación: Regalos Perdidos</h2><p>Recupera regalos con Delibird. Caja de 5000 ₱ + 1000 💎, regalos navideños y juego disponibles hasta el 25 de diciembre.</p><Countdown now={now}/></div></section>}
 export function FestivalGoals(){
   const {state,claimFestival}=useGame();

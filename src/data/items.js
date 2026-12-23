@@ -9,3 +9,5 @@ export const items=[
 {id:'pulse',game:'rhythm',name:'Pulso de energía',symbol:'▣',price:15,limit:1,desc:'Recupera el último combo perdido.'}
 ];
 export const getItem=id=>items.find(x=>x.id===id);
+
+items.push({id:'mine-scan',game:'voltorb',name:'Radar seguro',price:25,limit:2,desc:'Descubre una casilla segura.'},{id:'ditto-pair',game:'ditto',name:'Eco gemelo',price:25,limit:2,desc:'Encuentra una pareja.'},{id:'rotom-turn',game:'rotom',name:'Pulso Rotom',price:15,limit:2,desc:'Gira una pieza desconectada.'});

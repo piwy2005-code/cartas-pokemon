@@ -9,3 +9,6 @@ games.push({id:"delibird",name:"Delibird Gift Catch",genre:"EVENTO",desc:"Recupe
 getGame("rhythm").levels.push(...[{id:"expert",name:"Experto",bpm:165,beats:60,lanes:5,reward:100},{id:"master",name:"Maestro",bpm:185,beats:80,lanes:6,reward:120},{id:"chaos",name:"Caos",bpm:195,beats:100,lanes:6,reward:150}].map(l=>({...l,maxScore:10000})));
 
 getGame("delibird").levels.push({id:"expert",name:"Experto",maxScore:1000,reward:80},{id:"storm",name:"Tormenta polar",maxScore:1000,reward:80},{id:"infinite",name:"Infinito",maxScore:1000000,reward:80});
+getGame('rhythm').levels.push(...['endless','survival'].flatMap(mode=>getGame('rhythm').levels.slice(0,6).map(l=>({...l,id:`${mode}-${l.id}`,name:`${mode==='endless'?'Infinito':'Supervivencia'} · ${l.name}`,maxScore:10000,reward:l.reward}))));
+
+for(const [id,name,desc] of [['voltorb','Voltorb Minefield','Descubre todas las casillas seguras. Usa banderas para marcar minas.'],['ditto','Ditto Memory','Encuentra todas las parejas de Pokémon.'],['rotom','Rotom Circuit','Gira las piezas hasta conectar toda la red sin fugas.']])games.push({id,name,desc,genre:'PUZZLE',color:'ice',minPassRatio:.5,levels:['easy','normal','hard'].map((id,i)=>({id,name:['Fácil','Media','Difícil'][i],maxScore:1000,reward:[50,80,120][i]})),bonuses:[]});

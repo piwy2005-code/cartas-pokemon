@@ -1,0 +1,17 @@
+{
+  "base": "1.5.10",
+  "version": "1.5.11",
+  "files": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "tests/rhythm-advanced.test.js",
+    "src/styles/base.css",
+    "src/services/progression.js",
+    "src/services/economy.js",
+    "src/data/content.js",
+    "src/games/Rhythm.jsx",
+    "src/games/rhythm.js",
+    "src/games/catalog.js"
+  ]
+}

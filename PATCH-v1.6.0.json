@@ -1,0 +1,30 @@
+{
+  "base": "1.5.12",
+  "version": "1.6.0",
+  "files": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "tests/market.test.js",
+    "tests/puzzles.test.js",
+    "tests/trainerSystems.test.js",
+    "src/pages/Sections.jsx",
+    "src/pages/Progress.jsx",
+    "src/context/GameContext.jsx",
+    "src/styles/base.css",
+    "src/components/Festival.jsx",
+    "src/components/GameItems.jsx",
+    "src/components/PixelArt.jsx",
+    "src/services/festival.js",
+    "src/services/progression.js",
+    "src/services/economy.js",
+    "src/services/releases.js",
+    "src/data/content.js",
+    "src/data/items.js",
+    "src/games/Rhythm.jsx",
+    "src/games/catalog.js",
+    "src/games/Puzzle.jsx",
+    "src/games/registry.jsx",
+    "src/games/puzzles.js"
+  ]
+}

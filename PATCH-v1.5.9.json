@@ -1,0 +1,18 @@
+{
+  "base": "1.5.8",
+  "version": "1.5.9",
+  "files": [
+    "package.json",
+    "README.md",
+    "package-lock.json",
+    "scripts/refresh-music.mjs",
+    "tests/games.test.js",
+    "tests/progression.test.js",
+    "src/pages/Progress.jsx",
+    "src/services/progression.js",
+    "src/data/soulmatePairs.js",
+    "src/data/content.js",
+    "src/games/Rhythm.jsx",
+    "src/games/rhythm.js"
+  ]
+}

@@ -1,3 +1,4 @@
+import {vacationOpen,vacationReward,releases,testingReleaseNow} from './releases.js';
 import {festivalOpen,offersOpen} from "./festival.js";
 import {getGame,getLevel} from '../games/catalog.js';
 import {christmasActive} from '../data/seasons.js';
@@ -17,6 +18,7 @@ export function proportionalReward(level,score){
  return Number(BigInt(level.reward)*BigInt(score)/BigInt(level.maxScore));
 }
 export function finishGame(state,{game,level,id,score,metrics={}}){
+ if(releases.some(r=>r[0]===game)&&!state.transactions.some(t=>t.id===`unlock:${game}`))throw Error('Máquina bloqueada');
  if(game==='delibird'&&!festivalOpen())throw Error("Evento finalizado");
  const g=getGame(game),l=getLevel(game,level);
  if(!g||!l||typeof id!=='string'||!id||!Number.isSafeInteger(score)||score<0)throw Error('Resultado inválido');
@@ -29,12 +31,13 @@ export function finishGame(state,{game,level,id,score,metrics={}}){
  if(previous!==undefined&&score>previous)next=transact(next,{id:`record:${game}:${id}`,amount:RULES.record,label:`Récord: ${g.name} · ${l.name}`,kind:'record'});
  const bonus=!assisted&&g.bonuses?.find(b=>Number.isFinite(metrics[b.metric])&&(b.equals!==undefined?metrics[b.metric]===b.equals:metrics[b.metric]>=b.min));
  if(bonus)next=transact(next,{id:`bonus:${game}:${id}`,amount:bonus.amount,label:bonus.label,kind:'bonus'});
- return {...next,records:{...state.records,[stat]:Math.max(previous??0,score)},played:{...state.played,[stat]:(state.played[stat]??0)+1}};
+ const extra={};if(game==='rhythm'){for(const metric of ['combo','notes']){const value=metrics[metric];const k=`rhythm-${metric}:${level}${assisted?':assisted':''}`;if(Number.isSafeInteger(value)&&value>=0)extra[k]=Math.max(state.records[k]??0,value);}}
+ return {...next,sessionXP:{...state.sessionXP,[`${game}:${id}`]:10},records:{...state.records,...extra,[stat]:Math.max(previous??0,score)},played:{...state.played,[stat]:(state.played[stat]??0)+1}};
 }
 export const diamondBalance=s=>(s.diamondTransactions??[]).reduce((a,t)=>a+t.amount,0);
 function diamondMove(s,id,amount,label,date){if(!amount)return s;if(diamondBalance(s)+amount<0)throw Error("Diamantes insuficientes");return {...s,diamondTransactions:[...(s.diamondTransactions??[]),{id,amount,label,date}]};}
 export function redeem(state,rewardId,id){
- const r=rewards.find(r=>r.id===rewardId);if(!r||(r.category==='Navidad'&&(!offersOpen()||!christmasActive(state,'2026-12-25')))||typeof id!=='string'||!id)throw Error('Canje inválido');
+ const r=rewards.find(r=>r.id===rewardId);if(!r||(vacationReward(r)&&!vacationOpen(testingReleaseNow()))||(r.category==='Navidad'&&(!offersOpen()||!christmasActive(state,'2026-12-25')))||typeof id!=='string'||!id)throw Error('Canje inválido');
  const key=`redeem:${id}`;if(state.transactions.some(t=>t.id===key))return state;
  const date=new Date().toISOString();const next=diamondMove(transact(state,{id:key,amount:-r.price,label:`Canje: ${r.name}`,kind:'redeem',date}),key,-r.diamonds,`Canje: ${r.name}`,date);
  return {...next,redemptions:[...(state.redemptions??[]),{id,rewardId,name:r.name,price:r.price,diamonds:r.diamonds,date,status:'pending'}]};

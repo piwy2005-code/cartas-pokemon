@@ -128,9 +128,15 @@ Expedición inmersiva: Luis único controlable, joystick, teclado, cámara, mapa
 ### v1.5.5
 HUD compacto aislado, cámara adaptable, retratos y sprites Pokémon de PokeAPI (requieren conexión, con alternativa local), pruebas de terminal y brújula.
 
-### v1.5.7
+### v1.5.10
 - Selección de objetos contextual sin repetir conversación; mochila con iconos.
 - Reactor visual con distribución de energía, interferencia constructiva, tres fragmentos y estabilización. Guardado de fase y parámetros en la expedición.
 
-### v1.5.7
+### v1.5.10
 - Conexiones de color, acertijos de energía y fragmentos con orientación radial.
+
+### v1.5.10
+Logros de habilidad, secreto, Soulmate Dex, rangos de entrenador y clasificación de Rhythm.
+
+### v1.6.1 — Rhythm Advanced
+Notas sostenidas, controles de pulsación y liberación, modos infinito y supervivencia con tres vidas, dificultad progresiva y registros separados. Infinito finaliza voluntariamente; abandonar no acredita premios. Recompensa de modos continuos limitada al máximo de la dificultad por sesión.

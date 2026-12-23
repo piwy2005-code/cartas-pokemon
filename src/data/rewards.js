@@ -39,4 +39,5 @@ export const rewards=[
 ["playlist", "Playlist del día", "🎵", 90, "En casa", "Tú armas la playlist y yo la sigo sin objeciones en nuestra próxima tarde."],
 ["doodle", "Dibujo para ti", "🎨", 140, "Detalles", "Te hago un dibujo o detallito digital sencillo, personalizado para ti."],
 ["couch-pick", "Dueño del sillón", "🛋️", 70, "En casa", "Tú eliges el lugar favorito del sillón o cama durante nuestra próxima peli."],
+ ['remote-movie','Cine a distancia','▣',100,'A distancia','Elegimos una película y la vemos juntos por llamada.'],['remote-music','Sesión musical a distancia','♫',80,'A distancia','Compartimos música o tocamos juntos por llamada.'],['return-date','Cita de regreso','♥',250,'Al regresar','Planeamos una cita cuando vuelvas; el cupón no caduca.'],['return-snack','Antojo de bienvenida','◆',90,'Al regresar','Un antojo para compartir cuando vuelvas.']
 ].map(([id,name,symbol,price,category,desc])=>({id,name,symbol,price:price*10,diamonds:["gift","polar-box"].includes(id)?1000:0,category,desc}));

@@ -1,3 +1,4 @@
+import RewardTicket from "../../components/RewardTicket.jsx";
 import React,{useState,useRef,useEffect,useMemo} from 'react';
 import {useGame} from '../../context/GameContext.jsx';
 import {getLevel} from '../catalog.js';
@@ -187,7 +188,7 @@ export default function Guitar({onExit}){
           <p className="eyebrow">RESULTADO</p>
           <h2>¡Correcto!</h2>
           <p>{song.title} — {song.artist}</p>
-          <p>{progress.score} / 1000 · {progress.reward} ₱ de premio base</p>
+          <RewardTicket game="guitar" id={"discovery:"+song.id} saved={progress.solved} stats={[["Canción",song.title],["Puntuación",progress.score],["Dificultad",song.difficulty]]} onRetry={reset} onExit={onExit}/>
           <p>Resultado guardado. La ejecución de guitarra no se evalúa automáticamente en esta demo.</p>
           <div className="guitar-actions">
             <button onClick={reset}>Otra canción</button>
